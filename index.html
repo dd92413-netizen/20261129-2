@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安禾家庭醫學診所｜線上預約</title>
+<style>
+:root{
+  --ink:#12303b; --muted:#4d6670; --teal:#0e7c86; --teal-d:#0a5d65; --mist:#eef6f7; --line:#cfe0e3; --white:#fff;
+  --ok-bg:#dff3e6; --ok:#1d6b3a; --warn-bg:#fff0cf; --warn:#8a5a00; --full-bg:#e9ecee; --full:#5a656b;
+  --r:10px; --maxw:1040px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.75;font-size:16px}
+a{color:var(--teal-d)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+section:nth-of-type(even){background:var(--mist)}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+h2{font-size:1.7rem}
+h3{font-size:1.1rem}
+p{margin:0 0 1em}
+.lead{color:var(--muted);max-width:40em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--ink)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;align-items:center}
+nav strong{color:#fff;padding:12px 12px 12px 0;white-space:nowrap}
+nav a{color:#d8ecef;text-decoration:none;padding:12px 10px;white-space:nowrap;font-size:.95rem}
+nav a:hover{color:#fff;background:#1b4452}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:64px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:.02em}
+.hero .dept{color:#9fd6dc;margin-bottom:.8em}
+.hero .claim{font-size:1.15rem;max-width:26em;color:#e6f3f5}
+.btn{display:inline-block;background:#f2a900;color:#12303b;font-weight:700;border:0;border-radius:var(--r);padding:14px 28px;font-size:1.05rem;text-decoration:none;cursor:pointer;min-height:48px}
+.btn:hover{background:#ffbf2e}
+.btn.alt{background:transparent;color:#fff;border:2px solid #9fd6dc;margin-left:8px}
+.hero-card{background:#1b4452;border-radius:14px;padding:22px}
+.hero-card dl{margin:0}
+.hero-card dt{color:#9fd6dc;font-size:.9rem}
+.hero-card dd{margin:0 0 .9em;font-size:1.05rem}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--teal);padding:4px 10px;background:rgba(14,124,134,.07);margin:12px 0}
+.hero .note{color:#cfe6ea;background:rgba(255,255,255,.08);border-color:#9fd6dc;max-width:34em}
+
+/* doctor */
+.doc{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start}
+.avatar{aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--ink));display:grid;place-items:center;color:#fff;font-size:4rem;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:0 0 1em}
+.tags li{background:var(--mist);border:1px solid var(--line);border-radius:99px;padding:2px 14px;font-size:.92rem}
+.philo{font-size:1.15rem;border-left:4px solid var(--teal);padding-left:16px}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#e2eff1;font-size:.92rem}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.82rem;font-weight:700}
+.pill.gen{background:var(--ok-bg);color:var(--ok)}
+.pill.spe{background:#e3e8ff;color:#2f3f9c}
+.closed{margin-top:14px;padding:12px 16px;border-radius:var(--r);background:var(--full-bg);color:var(--full)}
+
+/* slots */
+.day{margin-bottom:26px}
+.day h3{margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.slot{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.slot:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.slot:hover:not([disabled]){border-color:var(--teal)}
+.slot[aria-pressed="true"]{border-color:var(--teal-d);box-shadow:0 0 0 3px rgba(14,124,134,.25)}
+.slot[disabled]{cursor:not-allowed;background:#f3f5f6;color:var(--full)}
+.slot .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.slot b{font-size:1.05rem}
+.tag{font-size:.8rem;font-weight:700;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.full{background:var(--full-bg);color:var(--full)}
+.bar{height:8px;border-radius:99px;background:#dfe9eb;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.warn-s .bar i{background:#e0a100}
+.full-s .bar i{background:#8a969b}
+.slot small{color:var(--muted)}
+
+/* form */
+form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:20px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:700;font-size:1.1rem;margin-bottom:10px;padding:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;margin-bottom:4px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid #9db6bb;border-radius:8px;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:8px}
+.chk input{width:22px;height:22px;margin-top:3px;flex:none}
+.picked{background:var(--mist);border-radius:8px;padding:10px 14px;margin-bottom:16px}
+.msg{margin-top:16px;padding:14px 16px;border-radius:var(--r);background:var(--ok-bg);color:var(--ok)}
+.msg.err{background:#fde4e1;color:#8c1d12}
+
+/* edu + queue */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card ul{margin:0;padding-left:1.2em}
+.alert{background:#fde4e1;color:#8c1d12;border-radius:var(--r);padding:12px 16px;margin-top:16px}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.board{background:var(--ink);color:#fff;border-radius:14px;padding:22px;text-align:center}
+.board .now{font-size:4.2rem;font-weight:700;line-height:1.1;color:#f2a900;font-variant-numeric:tabular-nums}
+.board .sub{display:flex;justify-content:space-around;margin-top:12px;color:#cfe6ea}
+.board .sub b{display:block;color:#fff;font-size:1.4rem}
+.board small{display:block;margin-top:10px;color:#9fd6dc}
+footer{background:var(--ink);color:#cfe6ea;padding:28px 0;font-size:.9rem}
+
+.mine-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.mine-item:last-child{border-bottom:0}
+.btn-s{font:inherit;background:#fff;color:var(--ink);border:1.5px solid #9db6bb;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+.btn-s:hover{border-color:#b3261e;color:#b3261e}
+@media (max-width:760px){
+  section{padding:40px 0}
+  .hero .grid,.doc,.two,.three,.row{grid-template-columns:1fr}
+  .avatar{max-width:140px;font-size:3rem}
+  .btn.alt{margin:10px 0 0}
+  .btn{display:block;text-align:center}
+  h2{font-size:1.45rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="主選單"><div class="wrap">
+  <strong id="navName">安禾家庭醫學診所</strong>
+  <a href="#doctor">醫師</a><a href="#schedule">診次表</a><a href="#booking">預約</a><a href="#health">衛教</a><a href="#visit">交通候診</a>
+</div></nav>
+
+<header class="hero"><div class="wrap grid">
+  <div>
+    <p class="dept" id="heroDept"></p>
+    <h1 id="heroName"></h1>
+    <p class="claim" id="heroClaim"></p>
+    <p><a class="btn" href="#booking">立即預約時段</a><a class="btn alt" href="#schedule">先看診次表</a></p>
+    <p class="note">本網站僅提供預約與資訊參考，不取代醫師當面診斷。</p>
+  </div>
+  <aside class="hero-card" aria-label="診所資訊">
+    <dl>
+      <dt>地址</dt><dd id="heroAddr"></dd>
+      <dt>電話</dt><dd id="heroTel"></dd>
+      <dt>本週最近可預約</dt><dd id="heroNext">載入中…</dd>
+    </dl>
+  </aside>
+</div></header>
+
+<main>
+<section id="doctor"><div class="wrap">
+  <h2>醫師簡介</h2>
+  <div class="doc">
+    <div class="avatar" aria-hidden="true" id="docInit"></div>
+    <div>
+      <h3 id="docName"></h3>
+      <ul class="tags" id="docSpec" aria-label="專長"></ul>
+      <h3>學經歷</h3>
+      <ul id="docExp"></ul>
+      <h3>看診理念</h3>
+      <p class="philo" id="docPhilo"></p>
+      <p class="note">本網站僅提供預約與資訊參考，不取代醫師當面診斷。</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="schedule"><div class="wrap">
+  <h2>診次表</h2>
+  <p class="lead">一般門診可直接預約；特殊診別名額較少，建議提早預約。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>診次名稱</th><th>類別</th><th>星期</th><th>時間</th><th>名額上限</th></tr></thead>
+    <tbody id="sessBody"></tbody>
+  </table></div>
+  <p class="closed"><b>休診日：</b>每週日、國定假日。若遇颱風等特殊情況，以診所電話或公告為準。</p>
+</div></section>
+
+<section id="booking"><div class="wrap">
+  <h2>預約時段</h2>
+  <p class="lead">顯示未來 7 天的時段。點選卡片選擇時段，額滿的時段無法選取。</p>
+  <p id="slotList"></p>
+
+  <form id="apptForm" novalidate>
+    <div class="picked" id="picked" aria-live="polite">尚未選擇時段，請先在上方點選一個時段。</div>
+    <input type="hidden" name="appointmentSlot" id="appointmentSlot">
+    <fieldset>
+      <legend>就診資料</legend>
+      <div class="row">
+        <div><label for="f-name">姓名</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-phone">聯絡方式（手機）</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="例：0912-345-678" required></div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <div><label for="f-rx">是否慢性病連續處方箋（慢箋）</label>
+          <select id="f-rx" name="isChronicRx"><option value="no">否</option><option value="yes">是，需要領慢箋</option></select></div>
+        <div></div>
+      </div>
+      <div style="margin-top:16px"><label for="f-sym">症狀備註</label>
+        <textarea id="f-sym" name="symptoms" placeholder="簡述不適、持續多久、正在服用的藥物（選填）"></textarea></div>
+      <p class="note">本網站僅提供預約與資訊參考，不取代醫師當面診斷。症狀備註僅供醫師看診前參考。</p>
+    </fieldset>
+    <fieldset>
+      <legend>提醒設定</legend>
+      <label class="chk"><input type="checkbox" name="smsReminder" value="on" checked> 看診前一天傳送簡訊提醒</label>
+      <label class="chk"><input type="checkbox" name="followUpReminder" value="on"> 需要複診時提醒我預約</label>
+      <label for="f-cancel">取消規則</label>
+      <select id="f-cancel" name="cancelRule" required>
+        <option value="">請選擇</option>
+        <option value="2h">我了解：看診前 2 小時以前可免費取消或改期</option>
+      </select>
+    </fieldset>
+    <button class="btn" type="submit">確認預約</button>
+    <div id="result" role="status" aria-live="polite"></div>
+  </form>
+  <div class="card" id="mine" style="margin-top:20px">
+    <h3>我的預約</h3>
+    <p class="note">預約紀錄與表單草稿只存在這台裝置的瀏覽器（localStorage），不會上傳。若使用共用電腦，離開前請按「清除」。</p>
+    <div id="mineList" aria-live="polite"></div>
+    <button type="button" class="btn-s" id="clearLocal">清除這台裝置上的資料</button>
+  </div>
+</div></section>
+
+<section id="health"><div class="wrap">
+  <h2>衛教資訊</h2>
+  <p class="note">本網站僅提供預約與資訊參考，不取代醫師當面診斷。以下為一般性說明，實際用藥與處置請依醫師指示。</p>
+  <div class="three">
+    <div class="card"><h3>常見症狀</h3>
+      <ul><li>感冒：喉嚨痛、流鼻水、咳嗽</li><li>過敏：鼻塞、打噴嚏、皮膚癢</li><li>腸胃不適：腹瀉、噁心、腹痛</li><li>慢性病追蹤：血壓、血糖、血脂</li></ul></div>
+    <div class="card"><h3>用藥提醒</h3>
+      <ul><li>看診時告知目前使用的所有藥物與過敏史</li><li>依醫囑服藥，不自行加量或提早停藥</li><li>抗生素請按療程吃完</li><li>有疑問可詢問藥師</li></ul></div>
+    <div class="card"><h3>複診提醒</h3>
+      <ul><li>依醫師指定日期回診，慢箋勿拖到最後一天</li><li>症狀沒有改善或變嚴重，請提早回診</li><li>帶著健保卡與上次的藥袋</li><li>可在預約時勾選複診提醒</li></ul></div>
+  </div>
+  <p class="alert"><b>緊急狀況請勿等待預約：</b>胸痛、呼吸困難、意識不清、大量出血等，請立即撥打 119 或前往急診。</p>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <h2>交通與候診</h2>
+  <div class="two">
+    <div>
+      <div class="card">
+        <h3>診所位置</h3>
+        <p id="visAddr"></p>
+        <h3>停車</h3>
+        <p>診所旁特約停車場可停車 1 小時，請於櫃台蓋章。機車可停騎樓右側。</p>
+        <h3>大眾運輸</h3>
+        <p>捷運站 2 號出口步行約 5 分鐘；公車「範例路口」站下車即達。（示意資料）</p>
+        <p>電話：<a id="visTel" href="#"></a></p>
+      </div>
+    </div>
+    <div>
+      <div class="board" aria-live="polite">
+        <div>目前叫號</div>
+        <div class="now" id="nowNo">--</div>
+        <div class="sub"><div>已發號<b id="issued">--</b></div><div>預估等候<b id="wait">--</b></div></div>
+        <small>示意畫面，每數秒自動更新，實際號碼以診所現場為準。</small>
+      </div>
+      <p class="note">本網站僅提供預約與資訊參考，不取代醫師當面診斷。預估等候時間會因病況而異。</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p id="footName"></p>
+  <p>本頁為網頁設計教學原型，所有診所、醫師與資料皆為虛構示意。</p>
+</div></footer>
+
+<script>
+/* ===== 資料（對應 ClinicProfile / Doctor / SessionType）===== */
+const clinic = {name:"安禾家庭醫學診所", dept:"家庭醫學科・兒童過敏氣喘", address:"台北市中山區範例路 123 號 1 樓（示意）", phone:"02-1234-5678",
+  claim:"把問題問清楚，讓看診不趕、用藥不糊塗。"};
+const doctor = {name:"林安禾 醫師", specialty:["家庭醫學","慢性病追蹤","兒童過敏氣喘","成人健康檢查"],
+  experience:["國立大學醫學系畢業","家庭醫學專科醫師","某醫學中心家庭醫學科 主治醫師（10 年）","社區慢性病照護計畫 共同主持人"],
+  philosophy:"每位病人都值得被好好聽完。我會用你聽得懂的話說明病況，也會一起討論最適合的下一步。"};
+const sessions = [
+  {name:"一般門診（上午）",kind:"gen",days:[1,2,3,4,5],start:"09:00",end:"12:00",limit:30},
+  {name:"一般門診（下午）",kind:"gen",days:[1,3,5],start:"14:00",end:"17:30",limit:30},
+  {name:"一般門診（晚上）",kind:"gen",days:[2,4],start:"18:30",end:"21:00",limit:24},
+  {name:"兒童過敏氣喘門診",kind:"spe",days:[6],start:"09:00",end:"12:00",limit:20},
+  {name:"成人健檢與疫苗門診",kind:"spe",days:[3],start:"18:30",end:"20:30",limit:16}
+];
+const WK = ["日","一","二","三","四","五","六"];
+
+/* ===== 基本內容 ===== */
+const $ = id => document.getElementById(id);
+$("heroName").textContent = clinic.name;
+$("heroDept").textContent = "科別：" + clinic.dept;
+$("heroClaim").textContent = clinic.claim;
+$("heroAddr").textContent = clinic.address;
+$("heroTel").textContent = clinic.phone;
+$("visAddr").textContent = clinic.address;
+$("visTel").textContent = clinic.phone; $("visTel").href = "tel:" + clinic.phone.replace(/-/g,"");
+$("footName").textContent = clinic.name + "｜" + clinic.address + "｜" + clinic.phone;
+$("docName").textContent = doctor.name; $("docInit").textContent = doctor.name[0];
+$("docPhilo").textContent = doctor.philosophy;
+doctor.specialty.forEach(s => { const li=document.createElement("li"); li.textContent=s; $("docSpec").append(li); });
+doctor.experience.forEach(s => { const li=document.createElement("li"); li.textContent=s; $("docExp").append(li); });
+
+/* ===== 診次表 ===== */
+sessions.forEach(s => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${s.name}</td><td><span class="pill ${s.kind}">${s.kind==="gen"?"一般門診":"特殊診別"}</span></td>
+    <td>${s.days.map(d=>"週"+WK[d]).join("、")}</td><td>${s.start}–${s.end}</td><td>${s.limit} 人</td>`;
+  $("sessBody").append(tr);
+});
+
+/* ===== localStorage 工具（全部包 try/catch，無法儲存時網頁仍可使用）===== */
+const KEY = {appts:"clinic:appointments", draft:"clinic:draft"};
+const store = {
+  get(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} },
+  ok(){ try{ localStorage.setItem("clinic:test","1"); localStorage.removeItem("clinic:test"); return true; }catch(e){ return false; } }
+};
+
+/* ===== 預約時段（AppointmentsSlot）===== */
+const ratios = [.2,.4,.55,.7,.8,.9,1,.3,.6,.95];
+function statusOf(booked, limit){
+  if (booked >= limit) return {key:"full", label:"額滿", cls:"full"};
+  if (booked / limit >= 0.8) return {key:"warn", label:"接近額滿", cls:"warn"};
+  return {key:"ok", label:"可預約", cls:"ok"};
+}
+const fmtDate = d => `${d.getMonth()+1}/${d.getDate()}（週${WK[d.getDay()]}）`;
+const isoDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+
+const today = new Date(); today.setHours(0,0,0,0);
+const slots = [];
+for (let i = 1; i <= 7; i++){
+  const d = new Date(today); d.setDate(today.getDate() + i);
+  sessions.forEach((s, idx) => {
+    if (!s.days.includes(d.getDay())) return;
+    const seed = d.getDate()*13 + idx*7 + i;
+    const base = Math.min(s.limit, Math.round(s.limit * ratios[seed % 10]));
+    slots.push({id:isoDate(d)+"|"+idx, date:d, session:s, base, limit:s.limit});
+  });
+}
+
+/* 讀取已存的預約，並清掉已過期的 */
+let appts = store.get(KEY.appts, []).filter(a => a.date >= isoDate(today));
+store.set(KEY.appts, appts);
+const bookedOf = sl => Math.min(sl.limit, sl.base + appts.filter(a => a.slotId === sl.id).length);
+
+let selectedId = "";
+const list = document.createElement("div"); $("slotList").replaceWith(list); list.id = "slotList";
+
+function clearSelection(){
+  selectedId = ""; $("appointmentSlot").value = "";
+  $("picked").textContent = "尚未選擇時段，請先在上方點選一個時段。";
+}
+function renderSlots(){
+  list.innerHTML = "";
+  let lastKey = "", grid;
+  slots.forEach(sl => {
+    const key = isoDate(sl.date), booked = bookedOf(sl), st = statusOf(booked, sl.limit);
+    if (st.key === "full" && selectedId === sl.id) clearSelection();
+    if (key !== lastKey){
+      const day = document.createElement("div"); day.className = "day";
+      day.innerHTML = `<h3>${fmtDate(sl.date)}</h3><div class="cards"></div>`;
+      list.append(day); grid = day.querySelector(".cards"); lastKey = key;
+    }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "slot " + (st.key !== "ok" ? st.key + "-s" : "");
+    b.setAttribute("aria-pressed", String(selectedId === sl.id));
+    const left = sl.limit - booked;
+    if (st.key === "full") b.disabled = true;
+    b.innerHTML = `<span class="top"><b>${sl.session.start}–${sl.session.end}</b><span class="tag ${st.cls}">${st.label}</span></span>
+      <span>${sl.session.name}</span>
+      <span class="bar"><i style="width:${Math.round(booked/sl.limit*100)}%"></i></span>
+      <small>已預約 ${booked} / 上限 ${sl.limit}${left>0?"，剩 "+left+" 位":""}</small>`;
+    b.addEventListener("click", () => {
+      list.querySelectorAll(".slot").forEach(x => x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      selectedId = sl.id;
+      $("appointmentSlot").value = sl.id;
+      $("picked").textContent = `已選擇：${fmtDate(sl.date)} ${sl.session.start}–${sl.session.end} ${sl.session.name}`;
+      $("result").className = ""; $("result").textContent = "";
+    });
+    grid.append(b);
+  });
+  const first = slots.find(s => statusOf(bookedOf(s), s.limit).key !== "full");
+  $("heroNext").textContent = first ? `${fmtDate(first.date)} ${first.session.start}（${statusOf(bookedOf(first), first.limit).label}）` : "目前皆額滿，請來電洽詢";
+}
+
+/* ===== 我的預約（讀寫 localStorage）===== */
+function renderMine(){
+  const box = $("mineList"); box.innerHTML = "";
+  if (!store.ok()) { const p = document.createElement("p"); p.className = "msg err"; p.textContent = "此瀏覽器目前無法儲存資料（可能是無痕模式），預約紀錄關閉頁面後不會保留。"; box.append(p); }
+  if (!appts.length){ const p = document.createElement("p"); p.textContent = "目前沒有預約紀錄。"; box.append(p); return; }
+  appts.forEach(a => {
+    const row = document.createElement("div"); row.className = "mine-item";
+    const info = document.createElement("div");
+    const t = document.createElement("b"); t.textContent = a.label;
+    const s = document.createElement("div"); s.textContent = `${a.name}｜${a.phone}｜${a.isChronicRx === "yes" ? "領慢箋" : "一般看診"}`;
+    info.append(t, s);
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn-s"; btn.textContent = "取消預約";
+    btn.setAttribute("aria-label", "取消 " + a.label + " 的預約");
+    btn.addEventListener("click", () => {
+      if (!confirm("確定要取消這筆預約嗎？\n" + a.label)) return;
+      appts = appts.filter(x => x.id !== a.id);
+      store.set(KEY.appts, appts); renderSlots(); renderMine();
+    });
+    row.append(info, btn); box.append(row);
+  });
+}
+
+/* ===== 表單草稿（輸入時自動儲存，重新整理後還原）===== */
+const form = $("apptForm"), els = form.elements;
+function saveDraft(){
+  store.set(KEY.draft, {name:els.name.value, phone:els.phone.value, symptoms:els.symptoms.value,
+    isChronicRx:els.isChronicRx.value, cancelRule:els.cancelRule.value,
+    smsReminder:els.smsReminder.checked, followUpReminder:els.followUpReminder.checked});
+}
+(function restoreDraft(){
+  const d = store.get(KEY.draft, null); if (!d) return;
+  ["name","phone","symptoms","isChronicRx","cancelRule"].forEach(n => { if (typeof d[n] === "string") els[n].value = d[n]; });
+  ["smsReminder","followUpReminder"].forEach(n => { if (n in d) els[n].checked = !!d[n]; });
+})();
+form.addEventListener("input", saveDraft);
+form.addEventListener("change", saveDraft);
+
+/* ===== 送出 ===== */
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const out = $("result");
+  const fail = m => { out.className = "msg err"; out.textContent = m; };
+  const sl = slots.find(s => s.id === selectedId);
+  if (!sl) return fail("請先在上方選擇一個預約時段。");
+  const name = els.name.value.trim(), phone = els.phone.value.trim();
+  if (!name) { els.name.focus(); return fail("請填寫姓名。"); }
+  if (!/^[0-9+\-\s]{8,15}$/.test(phone)) { els.phone.focus(); return fail("請填寫正確的聯絡電話（8–15 碼數字）。"); }
+  if (!els.cancelRule.value) { els.cancelRule.focus(); return fail("請選擇並確認取消規則。"); }
+  if (statusOf(bookedOf(sl), sl.limit).key === "full") return fail("這個時段剛剛額滿，請改選其他時段。");
+  if (appts.some(a => a.slotId === sl.id && a.phone === phone)) return fail("這個電話號碼已預約此時段，不需重複預約。");
+
+  const label = `${fmtDate(sl.date)} ${sl.session.start}–${sl.session.end} ${sl.session.name}`;
+  appts.push({id:"a" + Date.now(), slotId:sl.id, date:isoDate(sl.date), label, name, phone,
+    symptoms:els.symptoms.value.trim(), isChronicRx:els.isChronicRx.value,
+    smsReminder:els.smsReminder.checked, followUpReminder:els.followUpReminder.checked,
+    cancelRule:els.cancelRule.value, createdAt:new Date().toISOString()});
+  const saved = store.set(KEY.appts, appts);
+
+  els.symptoms.value = ""; clearSelection(); saveDraft(); renderSlots(); renderMine();
+  out.className = "msg";
+  out.textContent = `${name} 您好，已收到 ${label} 的預約申請。` + (els.smsReminder.checked ? "我們會於前一天傳簡訊提醒。" : "")
+    + (saved ? "紀錄已儲存在這台裝置。" : "但此瀏覽器無法儲存紀錄。") + "（原型示範，資料未傳送到診所）";
+});
+
+/* ===== 清除本機資料 ===== */
+$("clearLocal").addEventListener("click", () => {
+  if (!confirm("要清除這台裝置上的所有預約紀錄與表單草稿嗎？")) return;
+  store.del(KEY.appts); store.del(KEY.draft);
+  appts = []; form.reset(); clearSelection();
+  $("result").className = ""; $("result").textContent = "";
+  renderSlots(); renderMine();
+});
+
+renderSlots(); renderMine();
+
+/* ===== 即時號碼示意 ===== */
+let issued = 31, now = 22;
+function tick(){
+  if (now < issued) now++;
+  if (Math.random() < .5) issued++;
+  const pad = n => String(n).padStart(3,"0");
+  $("nowNo").textContent = pad(now); $("issued").textContent = pad(issued);
+  $("wait").textContent = Math.max(0, issued - now) * 5 + " 分";
+}
+tick(); setInterval(tick, 6000);
+</script>
+</body>
+</html>
